@@ -1,10 +1,10 @@
-FROM node:10 as builder
+FROM node:22-alpine AS builder
 
 WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install .
+RUN npm ci
 
 COPY . .
 
@@ -15,7 +15,7 @@ RUN npm run build
 FROM node:lts-alpine
 
 # install simple http server for serving static content
-RUN npm install -g http-server
+RUN npm install -g http-server@14.1.1
 
 # make the 'app' folder the current working directory
 WORKDIR /app
