@@ -24,4 +24,4 @@ COPY --from=builder /app/dist /app/dist
 
 EXPOSE 8080
 
-CMD [ "http-server", "dist" ]
+CMD [ "http-server", "dist", "-p", "8080", "--proxy", "http://localhost:8080?" ]
